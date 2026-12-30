@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-cream: #fff8ee;
+  --color-gold-btn: #f3ce88;
+  --color-gold-deep: #d99a3c;
+  --color-midnight: #091124;
+  --color-cedar: #2a1810;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: #091124;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Soft storybook text legibility glow */
+.story-title-shadow {
+  text-shadow:
+    0 2px 12px rgba(7, 11, 24, 0.92),
+    0 6px 28px rgba(7, 11, 24, 0.72);
+}
+
+.story-sub-shadow {
+  text-shadow:
+    0 1px 8px rgba(7, 11, 24, 0.95),
+    0 3px 16px rgba(7, 11, 24, 0.8);
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes target-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.48;
+  }
+}
+
+@keyframes photo-breath {
+  0%, 100% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(1.032);
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.75);
+  }
+  35% {
+    opacity: 0.58;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(6px, -68px, 0) scale(1.6);
+  }
+}
+
+@keyframes key-pendulum {
+  0% {
+    transform: rotate(0deg);
+  }
+  16% {
+    transform: rotate(11deg);
+  }
+  34% {
+    transform: rotate(-8.5deg);
+  }
+  52% {
+    transform: rotate(5.5deg);
+  }
+  70% {
+    transform: rotate(-3.2deg);
+  }
+  86% {
+    transform: rotate(1.4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes cta-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.16;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes paratha-photo-toss {
+  0% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+  38% {
+    transform: translate3d(0, -145px, 0) rotateX(360deg) scale(1.16);
+  }
+  58% {
+    transform: translate3d(0, -135px, 0) rotateX(540deg) scale(1.14);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(720deg) scale(1);
+  }
+}
+
+@keyframes scene-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes room-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ember-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.6);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-14px, -52px, 0) scale(1.1);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 3.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.animate-target-pulse {
+  animation: target-pulse 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-photo-breath {
+  animation: photo-breath 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-key-pendulum {
+  animation: key-pendulum 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.animate-cta-pop {
+  animation: cta-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-paratha-photo-toss {
+  animation: paratha-photo-toss 1.15s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+  will-change: transform;
+}
+
+.animate-scene-fade-up {
+  animation: scene-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-room-reveal {
+  animation: room-reveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-sparkle {
+  animation: sparkle-twinkle 2.6s ease-in-out infinite;
+}
+
+.animate-ember-drift {
+  animation: ember-drift 3.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .animate-target-pulse,
+  .animate-photo-breath,
+  .animate-key-pendulum,
+  .animate-cta-pop,
+  .animate-paratha-photo-toss,
+  .animate-scene-fade-up,
+  .animate-room-reveal,
+  .animate-sparkle,
+  .animate-ember-drift {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom hairline subtle scrollbar for modal */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(243, 206, 136, 0.28);
+  border-radius: 999px;
+}
